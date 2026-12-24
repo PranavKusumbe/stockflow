@@ -1,0 +1,43 @@
+spring:
+  data:
+    redis:
+      timeout: 400ms
+      connect-timeout: 400ms
+      repositories:
+        enabled: false
+  task:
+    scheduling:
+      pool:
+        size: 2
+  kafka:
+    consumer:
+      auto-offset-reset: earliest
+    producer:
+      properties:
+        max.block.ms: 3000
+        delivery.timeout.ms: 5000
+        request.timeout.ms: 3000
+  application:
+    name: stockflow
+
+  datasource:
+    url: jdbc:postgresql://localhost:5434/stockflow_db
+    username: stockflow
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
